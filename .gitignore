@@ -85,3 +85,4 @@ static/avatar
 img/
 .specify/
 specs/
+deploy/docker-compose/private-docker-compose.yaml
