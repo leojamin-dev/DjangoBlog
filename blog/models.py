@@ -374,7 +374,7 @@ class BlogSettings(models.Model):
     analytics_code = models.TextField(
         "网站统计代码",
         max_length=1000,
-        null=False,
+        null=True,
         blank=False,
         default='')
     show_gongan_code = models.BooleanField(
