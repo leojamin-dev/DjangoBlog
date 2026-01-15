@@ -18,8 +18,28 @@ on:
       - '**/*.css'
       - '**/*.js'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  duplicate-check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_skip: ${{ steps.skip_check.outputs.should_skip }}
+    steps:
+      - id: skip_check
+        uses: fkirc/skip-duplicate-actions@v5
+        with:
+          skip_after_successful_duplicate: 'true'
+          paths_ignore: '["**/*.md", "**/*.txt", "docs/**"]'
+          do_not_skip: '["workflow_dispatch", "schedule"]'
+          concurrent_skipping: 'same_content_newer'
+          cancel_others: 'true'
+
   test:
+    needs: duplicate-check
+    if: needs.duplicate-check.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -144,7 +164,7 @@ jobs:
       # Python环境设置 (Docker测试跳过)
       - name: 设置Python ${{ matrix.python-version }}
         if: steps.test-info.outputs.skip_python_setup == 'false'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
@@ -153,7 +173,7 @@ jobs:
       # 多层缓存策略优化
       - name: 缓存Python依赖
         if: steps.test-info.outputs.skip_python_setup == 'false'
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cache/pip
@@ -167,7 +187,7 @@ jobs:
       # Django缓存优化 (测试数据库等)
       - name: 缓存Django资源
         if: matrix.test-type != 'docker'
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             .coverage*
