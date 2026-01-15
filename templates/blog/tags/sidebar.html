@@ -105,7 +105,6 @@
     {% if recent_articles %}
         <aside id="recent-posts-2" class="widget widget_recent_entries"><p class="widget-title">{% trans 'recent articles' %}</p>
             <ul>
-
                 {% for a in  recent_articles %}
                     <li><a href="{{ a.get_absolute_url }}" title="{{ a.title }}">
                         {{ a.title }}
@@ -155,21 +154,6 @@
             </div>
         </aside>
     {% endif %}
-    <aside id="text-2" class="widget widget_text"><p class="widget-title">{% trans 'Welcome to star or fork the source code of this site' %}</p>
-        <div class="textwidget">
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="https://github.com/liangliangyy/DjangoBlog" rel="nofollow" class="inline-block">
-                    <img src="https://resource.lylinux.net/img.shields.io/github/stars/liangliangyy/djangoblog.svg?style=social&amp;label=Star"
-                         alt="GitHub stars">
-                </a>
-                <a href="https://github.com/liangliangyy/DjangoBlog" rel="nofollow" class="inline-block">
-                    <img src="https://resource.lylinux.net/img.shields.io/github/forks/liangliangyy/djangoblog.svg?style=social&amp;label=Fork"
-                         alt="GitHub forks">
-                </a>
-            </div>
-        </div>
-    </aside>
-
     <aside id="meta-3" class="widget widget_meta"><p class="widget-title">{% trans 'Function' %}</p>
         <ul>
             <li><a href="/admin/" rel="nofollow" hx-boost="false">{% trans 'management site' %}</a></li>

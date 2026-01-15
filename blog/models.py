@@ -375,7 +375,7 @@ class BlogSettings(models.Model):
         "网站统计代码",
         max_length=1000,
         null=True,
-        blank=False,
+        blank=True,
         default='')
     show_gongan_code = models.BooleanField(
         '是否显示公安备案号', default=False, null=False)
