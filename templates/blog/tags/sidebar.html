@@ -105,6 +105,7 @@
     {% if recent_articles %}
         <aside id="recent-posts-2" class="widget widget_recent_entries"><p class="widget-title">{% trans 'recent articles' %}</p>
             <ul>
+
                 {% for a in  recent_articles %}
                     <li><a href="{{ a.get_absolute_url }}" title="{{ a.title }}">
                         {{ a.title }}
@@ -154,6 +155,7 @@
             </div>
         </aside>
     {% endif %}
+
     <aside id="meta-3" class="widget widget_meta"><p class="widget-title">{% trans 'Function' %}</p>
         <ul>
             <li><a href="/admin/" rel="nofollow" hx-boost="false">{% trans 'management site' %}</a></li>
