@@ -58,7 +58,7 @@ urlpatterns = [
     path('health/', health_check, name='health_check'),
 ]
 urlpatterns += i18n_patterns(
-    re_path(r'^admin/', admin_site.urls),
+    re_path(r'^backstage/', admin_site.urls),
     re_path(r'', include('blog.urls', namespace='blog')),
     re_path(r'mdeditor/', include('mdeditor.urls')),
     re_path(r'', include('comments.urls', namespace='comment')),

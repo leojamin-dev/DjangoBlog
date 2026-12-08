@@ -8,7 +8,7 @@ COPY frontend/package*.json ./frontend/
 
 # Set npm registry to official registry and install dependencies (including devDependencies for build)
 RUN cd frontend && \
-    npm config set registry https://registry.npmjs.org/ && \
+    npm config set registry https://registry.npmmirror.com/ && \
     npm ci
 
 # Copy frontend source files
@@ -28,12 +28,15 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /code/djangoblog/
 
 # Install system dependencies
-RUN apt-get update && \
+RUN sed -i 's|http://deb.debian.org/debian-security|https://mirrors.tuna.tsinghua.edu.cn/debian-security|g; \
+            s|http://deb.debian.org/debian|https://mirrors.tuna.tsinghua.edu.cn/debian|g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get update && \
     apt-get install default-libmysqlclient-dev gettext -y && \
     rm -rf /var/lib/apt/lists/*
 
 # Copy and install Python dependencies
 COPY requirements.txt requirements.txt
+ENV PIP_INDEX_URL=https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 RUN pip install --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt && \
     pip install --no-cache-dir gunicorn[gevent] && \
