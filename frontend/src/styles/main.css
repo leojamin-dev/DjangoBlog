@@ -657,10 +657,8 @@ body[data-color-scheme="teal"] {
 
     /* 快捷入口图标组。右边距躲开固定的黑夜模式按钮 */
     .header-actions {
-        @apply flex items-center self-center justify-self-end gap-1.5;
+        @apply flex items-center self-center justify-self-end gap-2 md:gap-2.5;
         @apply relative;
-        /* 修改这里：桌面端增加右侧边距，避开深色模式按钮 */
-        @apply mr-14 md:mr-20;
     }
 
     .header-icon-btn {
@@ -2387,13 +2385,43 @@ html[data-theme="dark"] {
     transform: translateZ(0); /* 强制硬件加速，独立渲染层 */
 }
 
-.dark-mode-toggle-btn {
-    @apply w-12 h-12 rounded-full;
-    @apply bg-white dark:bg-gray-800;
-    @apply border-2 border-gray-300 dark:border-gray-600;
+/* 搜索框外层：固定高度，微圆角，取消胶囊状 */
+.header-inline-search-form {
+    @apply relative flex items-center mr-2 rounded-lg overflow-hidden;
+    @apply border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800;
+    @apply focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500;
+    @apply transition-all duration-200 h-11;
+}
+
+/* 输入框：去掉所有边框和背景，撑满高度 */
+.header-inline-search-input {
+    @apply px-3 h-full text-sm w-36 sm:w-48 lg:w-56;
+    @apply bg-transparent border-0 outline-none ring-0 focus:ring-0 focus:outline-none shadow-none;
+    @apply text-gray-700 dark:text-gray-300;
+    @apply placeholder-gray-400 dark:placeholder-gray-500;
+}
+
+/* 搜索按钮：完美贴合右侧，覆盖全局按钮样式，去掉圆角 */
+.header-inline-search-submit {
+    @apply flex items-center justify-center px-4 h-full !min-h-0 !min-w-0 !py-0;
+    @apply bg-primary-500 text-white cursor-pointer border-0 rounded-none shadow-none;
+    @apply hover:bg-primary-600 transition-colors;
+    @apply focus:outline-none focus:ring-0;
+}
+
+/* 深色模式切换按钮（移入 Header 后取消固定定位） */
+/* 深色模式切换按钮（移入 Header 后取消固定定位） */
+.dark-mode-toggle-inline {
     @apply flex items-center justify-center;
-    @apply text-2xl cursor-pointer;
-    @apply shadow-lg hover:shadow-xl;
+}
+
+.dark-mode-toggle-btn {
+    @apply w-10 h-10 md:w-11 md:h-11 rounded-full;
+    @apply bg-white dark:bg-gray-800;
+    @apply border border-gray-200 dark:border-gray-700;
+    @apply flex items-center justify-center;
+    @apply text-xl cursor-pointer;
+    @apply shadow-sm hover:shadow-md;
     @apply transition-all duration-300;
     @apply hover:scale-110 hover:rotate-12;
 }
