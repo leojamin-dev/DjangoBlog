@@ -21,7 +21,7 @@
 
     <!-- 防闪烁脚本：必须在CSS加载前立即执行 -->
     <script>
-        (function() {
+        (function () {
             const STORAGE_KEY = 'dark-mode-enabled';
             const THEME_ATTR = 'data-theme';
             const ENABLE_SYSTEM = true;
@@ -116,8 +116,12 @@
         }
 
         @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
         }
 
         /* Alpine.js x-cloak 防止闪烁 */
@@ -127,12 +131,18 @@
     </style>
 
     <!-- 字体优化加载：使用媒体查询延迟非关键字体 -->
-    <link rel="stylesheet" href="{% static 'blog/fonts/open-sans.css' %}" media="print" onload="this.media='all'; this.onload=null;">
-    <noscript><link rel="stylesheet" href="{% static 'blog/fonts/open-sans.css' %}"></noscript>
+    <link rel="stylesheet" href="{% static 'blog/fonts/open-sans.css' %}" media="print"
+          onload="this.media='all'; this.onload=null;">
+    <noscript>
+        <link rel="stylesheet" href="{% static 'blog/fonts/open-sans.css' %}">
+    </noscript>
 
     <!-- 代码高亮样式（Pygments） - 异步加载，仅在有代码块时需要 -->
-    <link rel="stylesheet" href="{% static 'pygments/default.css' %}" media="print" onload="this.media='all'; this.onload=null;">
-    <noscript><link rel="stylesheet" href="{% static 'pygments/default.css' %}"></noscript>
+    <link rel="stylesheet" href="{% static 'pygments/default.css' %}" media="print"
+          onload="this.media='all'; this.onload=null;">
+    <noscript>
+        <link rel="stylesheet" href="{% static 'pygments/default.css' %}">
+    </noscript>
 
     <!-- 新前端：Tailwind CSS + Alpine.js - 完整样式系统（通过JS加载） -->
     {% vite_js 'src/main.js' %}
@@ -154,11 +164,20 @@
 <div id="page" class="hfeed site">
     <header id="masthead" class="site-header" role="banner">
         <div class="header-content">
-            <hgroup>
-                <h1 class="site-title"><a href="/" title="{{ SITE_NAME }}" rel="home" hx-boost="true">{{ SITE_NAME }}</a>
+            <!-- 左侧：站点标题和副标题 -->
+            <hgroup class="header-brand">
+                <h1 class="site-title">
+                    <a href="/" title="{{ SITE_NAME }}" rel="home" hx-boost="true">
+                        {{ SITE_NAME }}
+                    </a>
                 </h1>
                 <h2 class="site-description">{{ SITE_DESCRIPTION }}</h2>
             </hgroup>
+
+            <!-- 中间：导航菜单 -->
+            <div class="header-nav">
+                {% include 'share_layout/nav.html' %}
+            </div>
 
             <!-- 快捷入口图标 -->
             <div class="header-actions relative">
@@ -168,7 +187,8 @@
                         @click="searchOpen = !searchOpen; if (searchOpen) { $nextTick(() => $refs.searchInput.focus()) }"
                         title="搜索">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                 </button>
 
@@ -178,7 +198,8 @@
                    title="RSS订阅"
                    target="_blank">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 5c7.18 0 13 5.82 13 13M6 11a7 7 0 017 7m-6 0a1 1 0 11-2 0 1 1 0 012 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 5c7.18 0 13 5.82 13 13M6 11a7 7 0 017 7m-6 0a1 1 0 11-2 0 1 1 0 012 0z"/>
                     </svg>
                 </a>
 
@@ -211,20 +232,19 @@
                                @keydown.escape="searchOpen = false">
                         <button type="submit" class="search-submit">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                             </svg>
                         </button>
                     </form>
                 </div>
             </div>
         </div>
-
-        {% load i18n %}
-        {% include 'share_layout/nav.html' %}
     </header><!-- #masthead -->
     <!-- 容器宽度从max-w-7xl(1280px)增加到max-w-screen-2xl(1536px)，更好地利用屏幕空间 -->
     <!-- 移动端使用更小的padding(px-2),在小屏幕上提供更宽的内容区域 -->
-    <div id="main" class="wrapper max-w-screen-2xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 w-full" hx-boost="true" hx-target="#main" hx-select="#main" hx-swap="innerHTML" hx-push-url="true">
+    <div id="main" class="wrapper max-w-screen-2xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 w-full" hx-boost="true"
+         hx-target="#main" hx-select="#main" hx-swap="innerHTML" hx-push-url="true">
 
         {% block content %}
         {% endblock %}
@@ -278,7 +298,9 @@
      x-transition:enter-end="opacity-100 scale-100"
      x-cloak>
     <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+        <path fill-rule="evenodd"
+              d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"
+              clip-rule="evenodd"/>
     </svg>
 </div>
 
