@@ -2385,28 +2385,27 @@ html[data-theme="dark"] {
     transform: translateZ(0); /* 强制硬件加速，独立渲染层 */
 }
 
-/* 搜索框外层：固定高度，微圆角，取消胶囊状 */
+/* 搜索框外层：固定高度，负责整体边框和圆角，并裁剪内部元素 */
 .header-inline-search-form {
     @apply relative flex items-center mr-2 rounded-lg overflow-hidden;
-    @apply border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800;
+    @apply border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800;
     @apply focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500;
-    @apply transition-all duration-200 h-11;
+    @apply transition-all duration-200 h-11 w-52 lg:w-64;
 }
 
-/* 输入框：去掉所有边框和背景，撑满高度 */
+/* 输入框：撑满左侧，强制清除全局样式带来的边框、圆角和背景 */
 .header-inline-search-input {
-    @apply px-3 h-full text-sm w-36 sm:w-48 lg:w-56;
-    @apply bg-transparent border-0 outline-none ring-0 focus:ring-0 focus:outline-none shadow-none;
+    @apply flex-1 h-full px-3 text-sm;
+    @apply !bg-transparent !border-0 !rounded-none !shadow-none !outline-none !ring-0 focus:!ring-0 focus:!outline-none !py-0 !m-0;
     @apply text-gray-700 dark:text-gray-300;
     @apply placeholder-gray-400 dark:placeholder-gray-500;
 }
 
-/* 搜索按钮：完美贴合右侧，覆盖全局按钮样式，去掉圆角 */
+/* 搜索按钮：紧贴右侧，强制清除全局按钮样式，彻底变成直角 */
 .header-inline-search-submit {
-    @apply flex items-center justify-center px-4 h-full !min-h-0 !min-w-0 !py-0;
-    @apply bg-primary-500 text-white cursor-pointer border-0 rounded-none shadow-none;
-    @apply hover:bg-primary-600 transition-colors;
-    @apply focus:outline-none focus:ring-0;
+    @apply flex-shrink-0 flex items-center justify-center px-4 h-full;
+    @apply !min-h-0 !min-w-0 !py-0 !m-0 !border-0 !rounded-none !shadow-none !bg-primary-500 hover:!bg-primary-600;
+    @apply text-white cursor-pointer transition-colors focus:outline-none focus:ring-0;
 }
 
 /* 深色模式切换按钮（移入 Header 后取消固定定位） */
