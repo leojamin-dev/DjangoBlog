@@ -498,13 +498,16 @@ body[data-color-scheme="teal"] {
         }
     }
 
-    /* Header内容容器 - 增加垂直空间，统一容器宽度 */
+    /* 三列等宽：标题靠左、导航在整条顶栏正中、图标靠右 */
     .header-content {
-        @apply flex items-center justify-between px-4 md:px-6 py-3 md:py-4;
-        /* 从max-w-7xl增加到max-w-screen-2xl，与主内容容器保持一致 */
-        @apply max-w-screen-2xl mx-auto;
-        @apply gap-4 md:gap-6;
-        @apply relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        @apply w-full relative;
+        @apply px-4 md:px-6 lg:px-8;
+        /* 修改这里：改为上下对称的内边距，使得内容真正垂直居中 */
+        @apply py-4 md:py-5;
+        @apply gap-x-3 md:gap-x-4;
     }
 
     /* 装饰性背景元素 */
@@ -535,18 +538,14 @@ body[data-color-scheme="teal"] {
 
     .site-header hgroup {
         @apply text-left;
-        /* 改为 flex-shrink，只占据内容宽度，不扩展占据整个空间 */
-        @apply flex-shrink;
-        @apply px-0 py-0;
+        @apply px-0 py-0 m-0;
         @apply bg-transparent;
         @apply min-w-0;
-        /* 移除 z-10，不需要提升层级 */
     }
 
     .site-title {
-        @apply text-2xl md:text-3xl lg:text-4xl font-bold;
-        @apply mb-0 text-left;
-        /* 移除 truncate，让标题自然换行而不是占据整行 */
+        @apply text-2xl md:text-3xl lg:text-4xl font-bold leading-none;
+        @apply m-0 text-left;
     }
 
     .site-title a {
@@ -637,40 +636,31 @@ body[data-color-scheme="teal"] {
         width: 100%;
     }
 
+    /* 副标题不占行高，标题才能和导航、图标垂直对齐 */
     .site-description {
-        @apply text-gray-600 dark:text-gray-400 text-lg md:text-xl;
-        @apply opacity-90;
-        @apply font-light italic;
-        @apply mt-1 text-left;
-        @apply relative;
-        /* 添加微妙的动画 */
-        animation: fadeInUp 0.6s ease-out 0.2s both;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 0.9;
-            transform: translateY(0);
-        }
+        @apply text-gray-600 dark:text-gray-400 text-sm md:text-base;
+        @apply opacity-90 font-light italic text-left leading-tight;
+        @apply m-0 pointer-events-none;
+        /* 修改这里：去掉原来的 position: absolute 和 top，改为上边距 */
+        @apply mt-1.5;
     }
 
     .header-brand {
-        @apply shrink-0;
+        @apply relative self-center justify-self-start min-w-0;
+        /* 修改这里：增加 flex 布局，纵向排列并居中 */
+        @apply flex flex-col justify-center;
     }
 
     .header-nav {
-        @apply flex-1 flex items-center justify-center min-w-0;
+        @apply flex items-center justify-center self-center justify-self-center min-w-0;
     }
 
-    /* 快捷入口图标组 */
+    /* 快捷入口图标组。右边距躲开固定的黑夜模式按钮 */
     .header-actions {
-        @apply flex items-center gap-1.5;
+        @apply flex items-center self-center justify-self-end gap-1.5;
         @apply relative;
-        @apply flex-shrink-0;
+        /* 修改这里：桌面端增加右侧边距，避开深色模式按钮 */
+        @apply mr-14 md:mr-20;
     }
 
     .header-icon-btn {
@@ -733,10 +723,38 @@ body[data-color-scheme="teal"] {
         @apply w-7 h-7;
     }
 
-    /* 导航菜单 - 降低padding */
+    /* 导航已嵌在标题与操作区之间，桌面端不再铺整行灰底和顶边框 */
     .main-navigation {
-        @apply bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700;
-        @apply relative;
+        @apply relative bg-transparent border-0;
+        @apply w-full max-w-full;
+    }
+
+    @media (min-width: 768px) {
+        .header-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-nav .main-navigation,
+        .header-nav .menu-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 只设置一级菜单，不影响子菜单 */
+        .header-nav .main-navigation > .menu-container > .nav-menu {
+            @apply flex items-center justify-center;
+            @apply gap-1 px-0 py-0 m-0;
+            @apply bg-transparent border-0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
     }
 
     /* 菜单切换按钮（仅移动端显示） */
@@ -758,8 +776,23 @@ body[data-color-scheme="teal"] {
         @apply flex flex-wrap gap-1.5 px-4 py-2;
     }
 
-    /* 移动端：菜单垂直排列 */
+    /* 移动端：菜单垂直排列；顶栏里的汉堡按钮收成图标，避免撑成一整条 */
     @media (max-width: 767px) {
+        .header-nav {
+            @apply flex-none justify-self-center self-center;
+        }
+
+        .header-nav .main-navigation {
+            @apply bg-transparent border-0;
+        }
+
+        .header-nav .menu-toggle,
+        .header-nav .hamburger-btn {
+            @apply w-11 h-11 p-0 rounded-full;
+            @apply border border-gray-200 dark:border-gray-700;
+            @apply bg-white dark:bg-gray-800;
+        }
+
         .main-navigation ul {
             @apply flex-col gap-0 p-0;
             @apply bg-white dark:bg-gray-800;
